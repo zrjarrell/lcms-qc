@@ -107,78 +107,241 @@
                 "num": 1,
                 "name": "procainamide",
                 "mz": 236.1757,
+                "label_mz": 236.1757,
                 "time": 150,
                 "adduct": "M+H",
                 "check": "True"
             },
             {
                 "num": 2,
-                "name": "acetylation of procainamide",
+                "name": "N-acetyl-3-hydroxyprocainamide",
                 "mz": 294.1812,
+                "label_mz": 296.1879,
                 "time": 150,
                 "adduct": "M+H",
                 "check": "True"
             },
             {
                 "num": 3,
-                "name": "histamine",
-                "mz": 112.0869,
+                "name": "N-acetyl-procainamide",
+                "mz": 278.1863,
+                "label_mz": 280.193,
                 "time": 150,
                 "adduct": "M+H",
                 "check": "True"
             },
             {
                 "num": 4,
-                "name": "methylation of histamine",
-                "mz": 126.1026,
+                "name": "histamine",
+                "mz": 112.0869,
+                "label_mz": 112.0869,
                 "time": 150,
                 "adduct": "M+H",
                 "check": "True"
             },
             {
                 "num": 5,
-                "name": "omeprazole",
-                "mz": 346.122,
+                "name": "1-methylhistamine",
+                "mz": 126.1026,
+                "label_mz": 129.1214,
                 "time": 150,
                 "adduct": "M+H",
                 "check": "True"
             },
             {
                 "num": 6,
-                "name": "oxidation of omeprazole",
-                "mz": 362.1169,
+                "name": "omeprazole",
+                "mz": 346.122,
+                "label_mz": 346.122,
                 "time": 150,
                 "adduct": "M+H",
                 "check": "True"
             },
             {
                 "num": 7,
-                "name": "glucuronidation of omeprazole",
-                "mz": 522.1541,
+                "name": "hydroxyomeprazole",
+                "mz": 362.1169,
+                "label_mz": 362.1169,
                 "time": 150,
                 "adduct": "M+H",
                 "check": "True"
             },
             {
                 "num": 8,
-                "name": "L-methyldopa",
-                "mz": 212.0918,
+                "name": "omeprazole glucuronide",
+                "mz": 522.1541,
+                "label_mz": 528.1742,
                 "time": 150,
                 "adduct": "M+H",
                 "check": "True"
             },
             {
                 "num": 9,
-                "name": "cyclophosphamide**",
-                "mz": 152.0706,
+                "name": "omeprazole sulfate",
+                "mz": 426.0788,
+                "label_mz": 428.0746,
                 "time": 150,
                 "adduct": "M+H",
                 "check": "True"
             },
             {
                 "num": 10,
-                "name": "glutathionylation of cyclophosphamide**",
+                "name": "pindolol",
+                "mz": 249.1598,
+                "label_mz": 249.1598,
+                "time": 150,
+                "adduct": "M+H",
+                "check": "True"
+            },
+            {
+                "num": 11,
+                "name": "pindolol sulfate",
+                "mz": 345.1115,
+                "label_mz": 347.1073,
+                "time": 150,
+                "adduct": "M+H",
+                "check": "True"
+            },
+            {
+                "num": 12,
+                "name": "L-methyldopa",
+                "mz": 212.0918,
+                "label_mz": 212.0918,
+                "time": 150,
+                "adduct": "M+H",
+                "check": "True"
+            },
+            {
+                "num": 13,
+                "name": "3-O-methyl-alpha-methyldopa sulfate",
+                "mz": 306.0642,
+                "label_mz": 311.0788,
+                "time": 150,
+                "adduct": "M+H",
+                "check": "True"
+            },
+            {
+                "num": 14,
+                "name": "alpha-methyldopa-mono-O-sulfate",
+                "mz": 292.0486,
+                "label_mz": 294.0444,
+                "time": 150,
+                "adduct": "M+H",
+                "check": "True"
+            },
+            {
+                "num": 15,
+                "name": "albuterol",
+                "mz": 240.1594,
+                "label_mz": 240.1594,
+                "time": 150,
+                "adduct": "M+H",
+                "check": "True"
+            },
+            {
+                "num": 16,
+                "name": "albuterol sulfate",
+                "mz": 320.1163,
+                "label_mz": 322.1121,
+                "time": 150,
+                "adduct": "M+H",
+                "check": "True"
+            },
+            {
+                "num": 17,
+                "name": "carvedilol",
+                "mz": 407.1965,
+                "label_mz": 407.1965,
+                "time": 150,
+                "adduct": "M+H",
+                "check": "True"
+            },
+            {
+                "num": 18,
+                "name": "carvedilol sulfate",
+                "mz": 487.1534,
+                "label_mz": 489.1492,
+                "time": 150,
+                "adduct": "M+H",
+                "check": "True"
+            },
+            {
+                "num": 19,
+                "name": "cyclophosphamide",
+                "mz": 261.0321,
+                "label_mz": 261.0321,
+                "time": 150,
+                "adduct": "M+H",
+                "check": "True"
+            },
+            {
+                "num": 20,
+                "name": "glutathionylhydroxycyclophosphamide",
+                "mz": 566.1003,
+                "label_mz": 569.104,
+                "time": 150,
+                "adduct": "M+H",
+                "check": "True"
+            },
+            {
+                "num": 21,
+                "name": "glutathionylcyclophosphamide",
+                "mz": 550.1053,
+                "label_mz": 553.109,
+                "time": 150,
+                "adduct": "M+H",
+                "check": "True"
+            },
+            {
+                "num": 22,
+                "name": "acetaminophen",
+                "mz": 152.0706,
+                "label_mz": 152.0706,
+                "time": 150,
+                "adduct": "M+H",
+                "check": "True"
+            },
+            {
+                "num": 23,
+                "name": "acetaminophen glucuronide",
                 "mz": 328.1027,
+                "label_mz": 334.1228,
+                "time": 150,
+                "adduct": "M+H",
+                "check": "True"
+            },
+            {
+                "num": 24,
+                "name": "acetaminophen sulfate",
+                "mz": 230.0128,
+                "label_mz": 232.0086,
+                "time": 150,
+                "adduct": "M+H",
+                "check": "True"
+            },
+            {
+                "num": 25,
+                "name": "glutathionylacetaminophen",
+                "mz": 441.1438,
+                "label_mz": 444.1476,
+                "time": 150,
+                "adduct": "M+H",
+                "check": "True"
+            },
+            {
+                "num": 26,
+                "name": "clozapine",
+                "mz": 327.1371,
+                "label_mz": 327.1371,
+                "time": 150,
+                "adduct": "M+H",
+                "check": "True"
+            },
+            {
+                "num": 27,
+                "name": "glutathionylclozapine",
+                "mz": 616.2103,
+                "label_mz": 619.214,
                 "time": 150,
                 "adduct": "M+H",
                 "check": "True"
@@ -186,88 +349,233 @@
         ],
         "c18neg": [
             {
-                "num": 11,
+                "num": 28,
                 "name": "procainamide",
                 "mz": 234.1611,
+                "label_mz": 234.1611,
                 "time": 150,
-                "adduct": "M+H",
+                "adduct": "M-H",
                 "check": "True"
             },
             {
-                "num": 12,
-                "name": "acetylation of procainamide",
+                "num": 29,
+                "name": "N-acetyl-3-hydroxyprocainamide",
                 "mz": 292.1666,
+                "label_mz": 294.1733,
                 "time": 150,
-                "adduct": "M+H",
+                "adduct": "M-H",
                 "check": "True"
             },
             {
-                "num": 13,
+                "num": 30,
+                "name": "N-acetyl-procainamide",
+                "mz": 276.1717,
+                "label_mz": 278.1784,
+                "time": 150,
+                "adduct": "M-H",
+                "check": "True"
+            },
+            {
+                "num": 31,
                 "name": "histamine",
                 "mz": 110.0723,
+                "label_mz": 110.0723,
                 "time": 150,
-                "adduct": "M+H",
+                "adduct": "M-H",
                 "check": "True"
             },
             {
-                "num": 14,
-                "name": "methylation of histamine",
+                "num": 32,
+                "name": "1-methylhistamine",
                 "mz": 124.088,
+                "label_mz": 127.1068,
                 "time": 150,
-                "adduct": "M+H",
+                "adduct": "M-H",
                 "check": "True"
             },
             {
-                "num": 15,
+                "num": 33,
                 "name": "omeprazole",
                 "mz": 344.1074,
+                "label_mz": 344.1074,
                 "time": 150,
-                "adduct": "M+H",
+                "adduct": "M-H",
                 "check": "True"
             },
             {
-                "num": 16,
-                "name": "oxidation of omeprazole",
+                "num": 34,
+                "name": "hydroxyomeprazole",
                 "mz": 360.1023,
+                "label_mz": 360.1023,
                 "time": 150,
-                "adduct": "M+H",
+                "adduct": "M-H",
                 "check": "True"
             },
             {
-                "num": 17,
-                "name": "glucuronidation of omeprazole",
+                "num": 35,
+                "name": "omeprazole glucuronide",
                 "mz": 520.1395,
+                "label_mz": 526.1596,
                 "time": 150,
-                "adduct": "M+H",
+                "adduct": "M-H",
                 "check": "True"
             },
             {
-                "num": 18,
+                "num": 36,
+                "name": "omeprazole sulfate",
+                "mz": 424.0642,
+                "label_mz": 426.06,
+                "time": 150,
+                "adduct": "M-H",
+                "check": "True"
+            },
+            {
+                "num": 37,
+                "name": "pindolol",
+                "mz": 247.1452,
+                "label_mz": 247.1452,
+                "time": 150,
+                "adduct": "M-H",
+                "check": "True"
+            },
+            {
+                "num": 38,
+                "name": "pindolol sulfate",
+                "mz": 343.0969,
+                "label_mz": 345.0927,
+                "time": 150,
+                "adduct": "M-H",
+                "check": "True"
+            },
+            {
+                "num": 39,
                 "name": "L-methyldopa",
                 "mz": 210.0772,
+                "label_mz": 210.0772,
                 "time": 150,
-                "adduct": "M+H",
+                "adduct": "M-H",
                 "check": "True"
             },
             {
-                "num": 19,
-                "name": "cyclophosphamide**",
+                "num": 40,
+                "name": "3-O-methyl-alpha-methyldopa sulfate",
+                "mz": 304.0496,
+                "label_mz": 309.0642,
+                "time": 150,
+                "adduct": "M-H",
+                "check": "True"
+            },
+            {
+                "num": 41,
+                "name": "alpha-methyldopa-mono-O-sulfate",
+                "mz": 290.034,
+                "label_mz": 292.0298,
+                "time": 150,
+                "adduct": "M-H",
+                "check": "True"
+            },
+            {
+                "num": 42,
+                "name": "albuterol",
+                "mz": 238.1448,
+                "label_mz": 238.1448,
+                "time": 150,
+                "adduct": "M-H",
+                "check": "True"
+            },
+            {
+                "num": 43,
+                "name": "albuterol sulfate",
+                "mz": 318.1017,
+                "label_mz": 320.0975,
+                "time": 150,
+                "adduct": "M-H",
+                "check": "True"
+            },
+            {
+                "num": 44,
+                "name": "carvedilol",
+                "mz": 405.1819,
+                "label_mz": 405.1819,
+                "time": 150,
+                "adduct": "M-H",
+                "check": "True"
+            },
+            {
+                "num": 45,
+                "name": "carvedilol sulfate",
+                "mz": 485.1388,
+                "label_mz": 487.1346,
+                "time": 150,
+                "adduct": "M-H",
+                "check": "True"
+            },
+            {
+                "num": 46,
+                "name": "cyclophosphamide",
+                "mz": 259.0175,
+                "label_mz": 259.0175,
+                "time": 150,
+                "adduct": "M-H",
+                "check": "True"
+            },
+            {
+                "num": 47,
+                "name": "acetaminophen",
                 "mz": 150.056,
+                "label_mz": 150.056,
                 "time": 150,
-                "adduct": "M+H",
+                "adduct": "M-H",
                 "check": "True"
             },
             {
-                "num": 20,
-                "name": "glutathionylation of cyclophosphamide**",
+                "num": 48,
+                "name": "acetaminophen glucuronide",
                 "mz": 326.0881,
+                "label_mz": 332.1082,
                 "time": 150,
-                "adduct": "M+H",
+                "adduct": "M-H",
+                "check": "True"
+            },
+            {
+                "num": 49,
+                "name": "acetaminophen sulfate",
+                "mz": 230.0128,
+                "label_mz": 232.0086,
+                "time": 150,
+                "adduct": "M-H",
+                "check": "True"
+            },
+            {
+                "num": 50,
+                "name": "glutathionylacetaminophen",
+                "mz": 439.1292,
+                "label_mz": 442.133,
+                "time": 150,
+                "adduct": "M-H",
+                "check": "True"
+            },
+            {
+                "num": 51,
+                "name": "clozapine",
+                "mz": 325.1225,
+                "label_mz": 325.1225,
+                "time": 150,
+                "adduct": "M-H",
+                "check": "True"
+            },
+            {
+                "num": 52,
+                "name": "glutathionylclozapine",
+                "mz": 614.1957,
+                "label_mz": 617.1994,
+                "time": 150,
+                "adduct": "M-H",
                 "check": "True"
             }
         ]
     },
-    "targets_lastUpdate": 1752267210.3121896,
+    "targets_lastUpdate": 1764642195.6733117,
     "qc_thresholds": {
         "mass_error_thresh": 5,
         "rt_error_thresh": 30,

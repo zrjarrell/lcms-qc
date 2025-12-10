@@ -15,11 +15,6 @@ conda install -c conda-forge r-base=4.4.3
     rawrr::installRawrrExe()
 
 
-pip install pandas
-pip install reportlab
-pip install pypdf
-pip install watchdog
+pip install pandas watchdog reportlab pypdf
 
-
-#only needed for temporary excel pull for qc:
-pip install openpyxl
+pip install nicegui plotly

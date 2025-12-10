@@ -6,6 +6,8 @@ from watchdog.events import FileSystemEventHandler
 
 from file_processing import process_file, new_experiment_to_db
 
+print("Exploris Observer initiated.\n\n\n")
+
 ## sequence of events for exploris IndiPharm workflow
 ## Handling of sequence, queue and watchdog operations here. Interactions with files 
 ## are defined elsewhere.

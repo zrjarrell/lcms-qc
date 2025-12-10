@@ -8,6 +8,8 @@ from utilities import check_file_sequence
 # must turn on 2-step verification for sending Gmail and then get an application password
 # save this password in config["password"]
 
+print("QC Postmaster initiated.\n\n\n")
+
 con = sqlite3.connect("./db/qc_results.db", check_same_thread=False)
 cur = con.cursor()
 
@@ -65,7 +67,8 @@ reset_config()
 
 while True:
     try:
-        time.sleep(300)
+        time.sleep(20)
+        print("Monitor loop: 20 seconds passed.")
         should_check, last_entry, last_file = should_check_qc()
         mode = check_file_sequence(last_file)
         if should_check:

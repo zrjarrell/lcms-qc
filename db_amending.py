@@ -10,8 +10,12 @@ def append_target(cur, target, mode, table = "intStdTargets"):
         label = "pos"
     else:
         label = "endo"
-    insert_query = f"INSERT INTO {table} (id, chemical_name, analytical_mode, ref_mz, ref_time, adduct) VALUES (?, ?, ?, ?, ?, ?)"
-    data_tuple = (db_labeler(label, target["num"]), target["name"], mode, target["mz"], target["time"], target["adduct"])
+    if table == "posCtrlTargets":
+        insert_query = f"INSERT INTO {table} (id, chemical_name, analytical_mode, ref_mz, ref_label_mz, ref_time, adduct) VALUES (?, ?, ?, ?, ?, ?, ?)"
+        data_tuple = (db_labeler(label, target["num"]), target["name"], mode, target["mz"], target["label_mz"], target["time"], target["adduct"])
+    else:
+        insert_query = f"INSERT INTO {table} (id, chemical_name, analytical_mode, ref_mz, ref_time, adduct) VALUES (?, ?, ?, ?, ?, ?)"
+        data_tuple = (db_labeler(label, target["num"]), target["name"], mode, target["mz"], target["time"], target["adduct"])
     cur.execute(insert_query, data_tuple)
 
 def append_experiment(cur, experimentID, path):

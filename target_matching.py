@@ -1,4 +1,4 @@
-import json, subprocess, sqlite3
+import json, subprocess, sqlite3, os
 import numpy as np
 import pandas as pd
 from copy import deepcopy
@@ -92,7 +92,10 @@ def match_targets(path: str, target_set: str = "intstd"):
     times = []
     ids = []
     for target in targets:
-        masses += [str(target['mz'])]
+        if target_set == "positives" and "_cofactors-labeled_" in os.path.dirname(path):
+            masses += [str(target['label_mz'])]
+        else:
+            masses += [str(target['mz'])]
         times += [str(target['time'])]
         ids += [db_labeler(id_prefix, target["num"])]
     masses_str = ";".join(masses)

@@ -20,7 +20,7 @@ results["experimentQC"] = pd.read_sql_query(f"SELECT * FROM experimentQC WHERE e
 results["intStdTargets"] = pd.read_sql_query(f"SELECT * FROM intStdTargets JOIN intStdMatches ON intStdTargets.id = intStdMatches.isTargetID JOIN sampleQC ON intStdMatches.sampleID = sampleQC.id WHERE sampleQC.experimentID = '{experimentID}'", con)
 results["posCtrlTargets"] = pd.read_sql_query(f"SELECT * FROM posCtrlTargets JOIN posCtrlMatches ON posCtrlTargets.id = posCtrlMatches.pcTargetID JOIN sampleQC ON posCtrlMatches.sampleID = sampleQC.id WHERE sampleQC.experimentID = '{experimentID}'", con)
 
-report_path = f"{download_path}/{experimentID}_qc-report.xlsx"
+report_path = f"{download_path}/{experimentID}_qc-pull.xlsx"
 with pd.ExcelWriter(report_path) as writer:
     results["experimentQC"].to_excel(writer, sheet_name="experiment_qc")
     results["sampleQC"].to_excel(writer, sheet_name="sample_qc")
