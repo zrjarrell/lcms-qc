@@ -70,13 +70,13 @@ def process_sample(path: str, file_type):
     print("made it 5")
     append_matches(cur, sampleID, match_table)
     print("made it 6")
-    con.commit()
+    #con.commit()
     return sampleID, experimentID
 
 def process_positive(path: str, sampleID: str):
     match_table, _scans, _tic = match_targets(path, "positives")
     append_matches(cur, sampleID, match_table)
-    con.commit()
+    #con.commit()
 
 def determine_type(path: str):
     file_name = basename(path)

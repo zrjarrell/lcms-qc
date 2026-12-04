@@ -158,7 +158,12 @@ def check_raw_queue():
             plate_log = clear_dir_from_watch(plate_log, os.path.dirname(file))
             json.dump(plate_log, open(plate_log_path, 'w'), indent=4)
 
-
+def queue_backed_up():
+    plate_log = json.load(open(plate_log_path))
+    if len(plate_log["raw_queue"]) > 5:
+        return True
+    else:
+        return False
 
 
 ####################WATCHDOG SETUP####################
@@ -173,10 +178,14 @@ class Watcher:
         self.observer.schedule(New_Dir_Handler(), watch_directory, recursive=False)
         self.observer.schedule(New_Raw_Handler(), watch_directory, recursive=True)
         self.observer.start()
+        sleep_time = 2
+        #input("Press enter to start.")
         try:
             while True:
-                time.sleep(20)
-                print("20 second interval passed.")
+                if sleep_time < 20 and not queue_backed_up():
+                    sleep_time = 20
+                time.sleep(sleep_time)
+                print(f"{sleep_time} second interval passed.")
                 check_raw_queue()
         except Exception as error:
             self.observer.stop()

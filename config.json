@@ -1,6 +1,6 @@
 {
     "watch_directory": "D:/IndiPharm_plates",
-    "msconvert_path": "C:/Program Files/ProteoWizard/ProteoWizard 3.0.25090.3839e4d/msconvert.exe",
+    "msconvert_path": "C:/Program Files/ProteoWizard/ProteoWizard 3.0.25345.6feda23/msconvert.exe",
     "num_replicates": 3,
     "mzxml_sampling_num": 20,
     "target_matching": {
@@ -116,7 +116,7 @@
                 "num": 2,
                 "name": "N-acetyl-3-hydroxyprocainamide",
                 "mz": 294.1812,
-                "label_mz": 296.1879,
+                "label_mz": 297.2001,
                 "time": 150,
                 "adduct": "M+H",
                 "check": "True"
@@ -125,7 +125,7 @@
                 "num": 3,
                 "name": "N-acetyl-procainamide",
                 "mz": 278.1863,
-                "label_mz": 280.193,
+                "label_mz": 281.2052,
                 "time": 150,
                 "adduct": "M+H",
                 "check": "True"
@@ -335,7 +335,7 @@
                 "label_mz": 327.1371,
                 "time": 150,
                 "adduct": "M+H",
-                "check": "True"
+                "check": "False"
             },
             {
                 "num": 27,
@@ -344,7 +344,70 @@
                 "label_mz": 619.214,
                 "time": 150,
                 "adduct": "M+H",
-                "check": "True"
+                "check": "False"
+            },
+            {
+                "name": "1-chloro-2,4-dinitrobenzene",
+                "mz": 202.9854,
+                "label_mz": 202.9854,
+                "time": 150,
+                "adduct": "M+H",
+                "check": "True",
+                "num": 53
+            },
+            {
+                "name": "hydroxy-1-chloro-2,4-dinitrobenzene",
+                "mz": 218.9803,
+                "label_mz": 218.9803,
+                "time": 150,
+                "adduct": "M+H",
+                "check": "True",
+                "num": 54
+            },
+            {
+                "name": "glutathionyl-2,4-dinitrobenzene",
+                "mz": 474.0926,
+                "label_mz": 477.0963,
+                "time": 150,
+                "adduct": "M+H",
+                "check": "True",
+                "num": 55
+            },
+            {
+                "name": "4-methylumbelliferone",
+                "mz": 177.0546,
+                "label_mz": 177.0546,
+                "time": 150,
+                "adduct": "M+H",
+                "check": "True",
+                "num": 59
+            },
+            {
+                "name": "hydroxy-4-methylumbelliferone",
+                "mz": 193.0495,
+                "label_mz": 193.0495,
+                "time": 150,
+                "adduct": "M+H",
+                "check": "True",
+                "num": 60
+            },
+            {
+                "name": "glucuro-4-methylumbelliferone",
+                "mz": 353.0867,
+                "label_mz": 359.1069,
+                "time": 150,
+                "adduct": "M+H",
+                "check": "True",
+                "num": 61
+            },
+            {
+                "name": "o-glucuro-4-methylumbelliferone",
+                "mz": 369.0816,
+                "label_mz": 375.1018,
+                "time": 150,
+                "adduct": "M+H",
+                "check": "True",
+                "num": 62
             }
         ],
         "c18neg": [
@@ -361,7 +424,7 @@
                 "num": 29,
                 "name": "N-acetyl-3-hydroxyprocainamide",
                 "mz": 292.1666,
-                "label_mz": 294.1733,
+                "label_mz": 295.1855,
                 "time": 150,
                 "adduct": "M-H",
                 "check": "True"
@@ -370,7 +433,7 @@
                 "num": 30,
                 "name": "N-acetyl-procainamide",
                 "mz": 276.1717,
-                "label_mz": 278.1784,
+                "label_mz": 279.1906,
                 "time": 150,
                 "adduct": "M-H",
                 "check": "True"
@@ -562,7 +625,7 @@
                 "label_mz": 325.1225,
                 "time": 150,
                 "adduct": "M-H",
-                "check": "True"
+                "check": "False"
             },
             {
                 "num": 52,
@@ -571,11 +634,73 @@
                 "label_mz": 617.1994,
                 "time": 150,
                 "adduct": "M-H",
-                "check": "True"
+                "check": "False"
+            },
+            {
+                "name": "1-chloro-2,4-dinitrobenzene",
+                "mz": 200.9708,
+                "label_mz": 200.9708,
+                "time": 150,
+                "adduct": "M-H",
+                "check": "True",
+                "num": 56
+            },
+            {
+                "name": "hydroxy-1-chloro-2,4-dinitrobenzene",
+                "mz": 216.9658,
+                "label_mz": 216.9658,
+                "time": 150,
+                "adduct": "M-H",
+                "check": "True",
+                "num": 57
+            },
+            {
+                "name": "glutathionyl-2,4-dinitrobenzene",
+                "mz": 472.078,
+                "label_mz": 475.0817,
+                "time": 150,
+                "adduct": "M-H",
+                "check": "True",
+                "num": 58
+            },
+            {
+                "name": "4-methylumbelliferone",
+                "mz": 175.0400,
+                "label_mz": 175.0400,
+                "time": 150,
+                "adduct": "M-H",
+                "check": "True",
+                "num": 63
+            },
+            {
+                "name": "hydroxy-4-methylumbelliferone",
+                "mz": 191.0349,
+                "label_mz": 191.0349,
+                "time": 150,
+                "adduct": "M-H",
+                "check": "True",
+                "num": 64
+            },
+            {
+                "name": "glucuro-4-methylumbelliferone",
+                "mz": 351.0721,
+                "label_mz": 357.0923,
+                "time": 150,
+                "adduct": "M-H",
+                "check": "True",
+                "num": 65
+            },
+            {
+                "name": "o-glucuro-4-methylumbelliferone",
+                "mz": 367.0670,
+                "label_mz": 373.0872,
+                "time": 150,
+                "adduct": "M-H",
+                "check": "True",
+                "num": 66
             }
         ]
     },
-    "targets_lastUpdate": 1764642195.6733117,
     "qc_thresholds": {
         "mass_error_thresh": 5,
         "rt_error_thresh": 30,

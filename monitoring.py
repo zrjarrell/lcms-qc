@@ -60,8 +60,6 @@ def reset_config():
             config[mode]["emails_sent"] = 0
     json.dump(config, open("monitoring_config.json", "w"), indent=4)
 
-
-
 #resetting monitor config on restart
 reset_config()
 
@@ -82,9 +80,12 @@ while True:
             config[mode]["last_samples"] += [file_dir + "\\" + last_file]
             print(f"Checked file: {config[mode]['last_samples'][4]}")
             if sum(config[mode]["tic_strikes"]) < 4 or sum(config[mode]["is_strikes"]) < 4:
-                if config[mode]["emails_sent"] < 3:
-                    send_email(config["subject_line"], compose_message(mode))
-                    config[mode]["emails_sent"] += 1
+                #added rows 84 & 85 below to try to fix email bug.
+                if not (tic_flag and is_flag) and last_entry != config[mode]["last_trigger"]:
+                    config[mode]["last_trigger"] = last_entry
+                    if config[mode]["emails_sent"] < 3:
+                        send_email(config["subject_line"], compose_message(mode))
+                        config[mode]["emails_sent"] += 1
             config["last_sample"] = last_entry
             json.dump(config, open("monitoring_config.json", "w"), indent=4)
     except KeyboardInterrupt:

@@ -5,7 +5,6 @@ from copy import deepcopy
 from time import time
 
 from utilities import check_file_sequence, db_labeler
-from db_amending import append_target
 
 config = json.load(open("config.json"))
 
@@ -39,33 +38,6 @@ def match_feature(ft, target_dict):
     result = result[columns]
     return result
 
-def add_target_nums(targets, table):
-    num = 0
-    for mode in targets:
-        subset = targets[mode]
-        for target in subset:
-            if "num" in target and target['num'] > num:
-                num = target['num']
-    for mode in targets:
-        subset = targets[mode]
-        for target in subset:
-            if "num" not in target:
-                num = num + 1
-                target['num'] = num
-                append_target(cur, target, mode, table)
-    con.commit()
-    return targets
-
-def update_targets():
-    global config
-    if time() - config["targets_lastUpdate"] > 86400: #seeing if it has been a day since targets were updated
-        print("Updating target list.")
-        config["positiveControl_targets"] = add_target_nums(config["positiveControl_targets"], "posCtrlTargets")
-        config["internalStd_targets"] = add_target_nums(config["internalStd_targets"], "intStdTargets")
-        config["targets_lastUpdate"] = time()
-        json.dump(config, open("config.json", 'w'), indent=4)
-        config = json.load(open("config.json"))
-
 def filter_targets(targets: list):
     for i in range(len(targets) - 1, -1, -1):
         if targets[i]["check"].lower() == "false":
@@ -73,7 +45,6 @@ def filter_targets(targets: list):
     return targets
 
 def match_targets(path: str, target_set: str = "intstd"):
-    update_targets()
     if target_set == "positives":
         key = 'positiveControl_targets'
         rt_error = config["qc_thresholds"]["posCtrl_rt_error_thresh"]
