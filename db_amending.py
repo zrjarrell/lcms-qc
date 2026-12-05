@@ -18,9 +18,9 @@ def append_target(cur, target, mode, table = "intStdTargets"):
         data_tuple = (db_labeler(label, target["num"]), target["name"], mode, target["mz"], target["time"], target["adduct"])
     cur.execute(insert_query, data_tuple)
 
-def append_experiment(cur, experimentID, path):
-    insert_query = f"INSERT INTO experiment (id, path, start_time) VALUES (?, ?, ?)"
-    data_tuple = (experimentID, path, getctime(path))
+def append_study(cur, studyID, path, m_number, principal_investigator):
+    insert_query = f"INSERT INTO study (id, path, m_number, principal_investigator) VALUES (?, ?, ?, ?)"
+    data_tuple = (studyID, path, m_number, principal_investigator)
     cur.execute(insert_query, data_tuple)
 
 def append_sampleQC(cur, sampleID, experimentID, path, file_type, scans, tic):

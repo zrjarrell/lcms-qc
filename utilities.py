@@ -7,6 +7,20 @@ def mkdir_if_not(dirpath):
         dirpath = os.path.normpath(dirpath)
         os.mkdir(dirpath)
 
+#returns all files in dirpath and all files in immediate subdirectories of dirpath
+def listdir_recursive1(dirpath):
+    files = []
+    toplevel_items = os.listdir(dirpath)
+    for item in toplevel_items:
+        item_path = os.path.join(dirpath, item)
+        if os.path.isdir(item_path):
+            subfiles = os.listdir(item_path)
+            subfiles = [os.path.join(item_path, file) for file in subfiles]
+            files += subfiles
+        else:
+            files += [item_path]
+    return files
+
 def check_file_sequence(filename):
     try:
         file_num = int(filename[-5])
@@ -17,13 +31,13 @@ def check_file_sequence(filename):
     except:
         return "error"
 
-def db_labeler(prefix: str, num: int, length: int = 8):
+def db_labeler(prefix: str, num: int, length: int = 10):
     num = str(num)
     return prefix + "0" * (length - len(num)) + num
 
 def get_next_id(cur, table):
-    if table == "experiment":
-        label = "exp"
+    if table == "study":
+        label = "study"
     elif table == "sampleQC":
         label = "samp"
     cur.execute(f"SELECT id FROM {table}")

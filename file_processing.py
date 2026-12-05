@@ -9,15 +9,15 @@ from target_matching import match_targets
 from replicate_inspection import check_qstd_replicability
 from build_eics import build_eics_qstd
 from utilities import db_labeler, get_next_id
-from db_amending import append_experiment, get_sample_experimentID, append_sampleQC, append_matches, append_experimentQC
+from db_amending import append_study, get_sample_experimentID, append_sampleQC, append_matches, append_experimentQC
 
 con = sqlite3.connect("./db/qc_results.db", check_same_thread=False)
 cur = con.cursor()
 
-def new_experiment_to_db(path: str):
-    next_id_num = get_next_id(cur, 'experiment')
-    experimentID = db_labeler("exp", next_id_num)
-    append_experiment(cur, experimentID, path)
+def new_study_to_db(path: str, m_number: str, principal_investigator: str):
+    next_id_num = get_next_id(cur, 'study')
+    experimentID = db_labeler("study", next_id_num)
+    append_study(cur, experimentID, path, m_number, principal_investigator)
     con.commit()
 
 def process_file(path: str):
