@@ -18,3 +18,5 @@ conda install -c conda-forge r-base=4.4.3
 pip install pandas watchdog reportlab pypdf
 
 pip install nicegui plotly
+
+pip install opentfraw

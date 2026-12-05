@@ -45,16 +45,15 @@ def filter_targets(targets: list):
     return targets
 
 def match_targets(path: str, target_set: str = "intstd"):
-    if target_set == "positives":
-        key = 'positiveControl_targets'
-        rt_error = config["qc_thresholds"]["posCtrl_rt_error_thresh"]
-        id_prefix = "pos"
-        id_column = "pcTargetID"
+    if target_set == "endogenous":
+        key = 'endogenous_targets'
+        id_prefix = "endog"
+        id_column = "endogTargetID"
     else:
         key = 'internalStd_targets'
-        rt_error = config["qc_thresholds"]["rt_error_thresh"]
         id_prefix = "is"
         id_column = "isTargetID"
+    rt_error = config["qc_thresholds"]["rt_error_thresh"]
     targets = config[key]
     key = check_file_sequence(path)
     targets = targets[key]
@@ -63,10 +62,7 @@ def match_targets(path: str, target_set: str = "intstd"):
     times = []
     ids = []
     for target in targets:
-        if target_set == "positives" and "_cofactors-labeled_" in os.path.dirname(path):
-            masses += [str(target['label_mz'])]
-        else:
-            masses += [str(target['mz'])]
+        masses += [str(target['mz'])]
         times += [str(target['time'])]
         ids += [db_labeler(id_prefix, target["num"])]
     masses_str = ";".join(masses)

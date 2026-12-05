@@ -95,9 +95,10 @@ def check_new_dir(dir_path):
 #list of raw files that have not been processed already for QC and adds to 'raw_queue'
 def check_raws_on_start():
     plate_log = json.load(open(plate_log_path))
+    plate_log["raw_queue"] = []                    #############<----changed so that raw_queue is reset on start, make sure no bug from this change
     for directory in plate_log["new_directories"]:
         sorted_raws = get_sorted_raws(directory)
-        plate_log["raw_queue"] = sorted_raws                    #############<----changed this from +=, make sure no bug from this change
+        plate_log["raw_queue"] += sorted_raws
     json.dump(plate_log, open(plate_log_path, 'w'), indent=4)
 
 #called by check_raws_on_start(); for directory provided, gets raw files, places them in queue order
@@ -139,7 +140,7 @@ def check_raw_queue():
         #if file older than 10 minutes, process file for QC
         if time_since_create > (10 * 60):
             print("Processing file: " + file)
-            process_file(file)                                  ######<----Need to update this tree
+            process_file(file)                                  ######<----Need to update this tree         [Current spot]
             #removing processed file from queue
             plate_log["raw_queue"] = plate_log["raw_queue"][:-1]
             print(f"Processing of {file} complete.")

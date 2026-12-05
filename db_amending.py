@@ -23,9 +23,9 @@ def append_study(cur, studyID, path, m_number, principal_investigator):
     data_tuple = (studyID, path, m_number, principal_investigator)
     cur.execute(insert_query, data_tuple)
 
-def append_sampleQC(cur, sampleID, experimentID, path, file_type, scans, tic):
-    insert_query = f"INSERT INTO sampleQC (id, experimentID, file_name, sample_type, analytical_mode, scans, tic, create_time) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
-    data_tuple = (sampleID, experimentID, basename(path), file_type, check_file_sequence(path), scans, tic, getctime(path))
+def append_sampleQC(cur, sampleID, studyID, batch_num, path, sample_name, sample_type, scans, tic):
+    insert_query = f"INSERT INTO sampleQC (id, studyID, batchNum, file_name, sample_name, sample_type, analytical_mode, scans, tic, create_time) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+    data_tuple = (sampleID, studyID, batch_num, basename(path), sample_name, sample_type, check_file_sequence(path), scans, tic, getctime(path))
     cur.execute(insert_query, data_tuple)
 
 def append_matches(cur, sampleID, match_table: DataFrame):
@@ -33,8 +33,8 @@ def append_matches(cur, sampleID, match_table: DataFrame):
     if targetID_label == "isTargetID":
         table = "intStdMatches"
         print(sampleID, match_table)
-    elif targetID_label == "pcTargetID":
-        table = "posCtrlMatches"
+    elif targetID_label == "endogTargetID":
+        table = "endogMatches"
         print(sampleID, match_table)
     for row in match_table.index:
         print(row)
@@ -54,9 +54,9 @@ def append_experimentQC(cur, experimentID, qstd_qc):
                           qstd_qc[mode]["qc"]["feature_replicability"][qstd][3], qstd_qc[mode]["qc"]["feature_replicability"][qstd][4], qstd_qc[mode]["eic_path"])
             cur.execute(insert_query, data_tuple)
 
-def get_sample_experimentID(cur, sample_path):
+def get_sample_studyID(cur, sample_path):
     dir_path = dirname(sample_path)
-    cur.execute(f"SELECT id FROM experiment WHERE path = '{dir_path}'")
+    cur.execute(f"SELECT id FROM study WHERE path = '{dir_path}'")
     result = cur.fetchall()
     print(result)
     return result[0][0]
