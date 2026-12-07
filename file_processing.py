@@ -1,4 +1,4 @@
-import sqlite3, subprocess
+import sqlite3, subprocess, re, json
 import pandas as pd
 from os.path import basename, dirname, split
 from os import listdir
@@ -11,7 +11,7 @@ from target_matching import match_targets
 from replicate_inspection import check_qstd_replicability
 from build_eics import build_eics_qstd
 from utilities import db_labeler, get_next_id
-from db_amending import append_study, get_sample_studyID, append_sampleQC, append_matches, append_experimentQC
+from db_amending import append_study, get_sample_studyID, append_sampleQC, append_matches, append_studyQC
 
 con = sqlite3.connect("./db/qc_results.db", check_same_thread=False)
 cur = con.cursor()
@@ -22,36 +22,37 @@ def new_study_to_db(path: str, m_number: str, principal_investigator: str):
     append_study(cur, studyID, path, m_number, principal_investigator)
     con.commit()
 
-def process_file(path: str):
-    sample_type, sample_name = determine_type(path)
+def process_file(path: str, ref_std_label: str):
+    sample_type, sample_name = determine_type(path, ref_std_label)
     print(f"{sample_type}: {sample_name}")
     batch_num = find_batch(path)
-    sampleID, studyID = process_sample(path, batch_num, sample_name, sample_type)        ####finished through this line
+    sampleID, studyID = process_sample(path, batch_num, sample_name, sample_type)
     if sample_type == "qstd":
         convert_mzxml(path)
-    if basename(path) == "qstd_12.raw":
-        qstd_qc = process_qstds(dirname(path), experimentID)
-        append_experimentQC(cur, experimentID, qstd_qc)
+    if check_end_of_batch(sample_name):
+        qstd_qc = process_qstds(dirname(path), studyID)
+        append_studyQC(cur, studyID, batch_num, qstd_qc)
         try:
             rmtree(dirname(path) + "/qc")
         except:
             pass
     con.commit()
+    return check_end_of_study(path)
 
-def process_qstds(experiment_dirname, experimentID):
-    feature_tables = xcms_extract_qstds(experiment_dirname)
+def process_qstds(batch_dirname, studyID):
+    feature_tables = xcms_extract_qstds(batch_dirname)
     for mode in feature_tables:
         ft = pd.read_csv(feature_tables[mode]["path"])
         feature_tables[mode]["qc"] = check_qstd_replicability(ft, mode)
         print(feature_tables)
-        feature_tables[mode]["eic_path"] = build_eics_qstd(experimentID, ft, feature_tables[mode]["path"], mode)
+        feature_tables[mode]["eic_path"] = build_eics_qstd(studyID, ft, feature_tables[mode]["path"], mode)
     return feature_tables
 
-def xcms_extract_qstds(experiment_dirname):
-    methods = listdir(experiment_dirname + "/qc/mzxml")
+def xcms_extract_qstds(batch_dirname):
+    methods = listdir(batch_dirname + "/qc/mzxml")
     feature_tables = {}
     for method in methods:
-        qstds_path = experiment_dirname + "/qc/mzxml/" + method
+        qstds_path = batch_dirname + "/qc/mzxml/" + method
         command = f"Rscript xcms_runscript.R {qstds_path} True"
         subprocess.run(command, stdout=subprocess.PIPE)
         feature_tables[method] = {}
@@ -81,10 +82,10 @@ def process_positive(path: str, sampleID: str):
     append_matches(cur, sampleID, match_table)
     #con.commit()
 
-def determine_type(path: str):
+def determine_type(path: str, ref_std_label: str):
     raw_file = opentfraw.Rawfile(path)
     sample_name = deepcopy(raw_file.sample_info["id"])
-    if sample_name[0:4].lower() == "qstd":
+    if ref_std_label in sample_name:
         sample_type = "qstd"
     if sample_name[0:4].lower() == "nist":
         sample_type = "nist"
@@ -101,3 +102,21 @@ def find_batch(path: str):
         print(f"No batch folder found for {path}.")
         batch_num = 9999
     return batch_num
+
+def check_end_of_batch(sample_name):
+    match_endQstd = re.search(r'q4June2022_\d*[f]\d*_6', sample_name)
+    match_endNist = re.search(r'nist2_6', sample_name)
+    ###below here, if either of these patterns are in the sample_name, check if either this is the last entry in the plate_log
+    #or if the next entry is in a different subdir. If so, return 'True'. Not a perfect fix, this will have a bug that is unlikely to happen.
+    if (match_endQstd is not None) or (match_endNist is not None):
+        plate_log = json.load(open(plate_log_path))
+        if len(plate_log["raw_queue"]) < 2 or dirname(plate_log["raw_queue"][-1]) != dirname(plate_log["raw_queue"][-2]):
+            return True
+    return False
+
+def check_end_of_study(sample_name):
+    match_endNist = re.search(r'nist2_6', sample_name)
+    if (match_endNist is not None):
+        return True
+    else:
+        return False

@@ -20,7 +20,7 @@ def build_eics(qc):
         subprocess.run(command, stdout=subprocess.PIPE)
 
 def build_eics_qstd(experimentID, ft, path, mode):
-    targets = config["internalStd_targets"][mode]
+    targets = config["internalStd_targets"][mode] + config["endogenous_targets"][mode]
     matches = pd.DataFrame()
     for target in targets:
         new_result = match_feature(ft, target)

@@ -24,9 +24,13 @@ peak_plots<- getEIC(xset_final, groupidx= matches$ft.index)
 #     dev.off()
 # }		
 
+num_rep = length(xset_final@filepaths)
+color_palette = c("#fd5901", "#f78104", "#faab36", "#299000", "#6edb44", "#568301", "#462292", "#001a83", "#481791")
+color_palette = color_palette[1:num_rep]
+
 pdf(file = outputName)
 for(i in 1:nrow(matches)) {
-    plot(peak_plots, groupidx = i, col = c("#fd5901", "#f78104", "#faab36", "#249ea0", "#008083", "#005f60"), legtext = matches[i, "target.name"])
+    plot(peak_plots, groupidx = i, col = color_palette, legtext = matches[i, "target.name"])
 }
 
 dev.off()

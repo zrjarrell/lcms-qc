@@ -124,6 +124,7 @@
             }
         ]
     },
+    "ref_std_label": "q4June2022",
     "qc_thresholds": {
         "mass_error_thresh": 5,
         "rt_error_thresh": 30,

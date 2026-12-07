@@ -7,8 +7,6 @@ from watchdog.events import FileSystemEventHandler
 from file_processing import process_file, new_study_to_db
 from utilities import listdir_recursive1
 
-print("Exploris Observer initiated.\n\n\n")
-
 ## sequence of events for high-resolution metabolomics (HRM) workflow
 ## Handling of sequence, queue and watchdog operations here. Interactions with files 
 ## are defined elsewhere.
@@ -16,7 +14,6 @@ print("Exploris Observer initiated.\n\n\n")
 
 ####################Initiation###############
 
-#detect path: ??????
 config = json.load(open("config.json"))
 watch_directory = config["watch_directory"]
 print(f"{config['instrument_name']} Observer initiated.\n\n\n")
@@ -132,6 +129,7 @@ def get_sorted_raws(dir):
 #of plate_log, and for any raw file created more than 10 minutes ago (~5 min after run finishes), it calls process_file()
 #on the file. The rest updates the raw_queue and directories list in response to file being processed for QC
 def check_raw_queue():
+    end_of_study = False
     plate_log = json.load(open(plate_log_path))
     if len(plate_log["raw_queue"]) > 0:
         #grabbing end of queue (front of line)
@@ -140,7 +138,7 @@ def check_raw_queue():
         #if file older than 10 minutes, process file for QC
         if time_since_create > (10 * 60):
             print("Processing file: " + file)
-            process_file(file)                                  ######<----Need to update this tree         [Current spot]
+            end_of_study = process_file(file, config["ref_std_label"])
             #removing processed file from queue
             plate_log["raw_queue"] = plate_log["raw_queue"][:-1]
             print(f"Processing of {file} complete.")
@@ -155,8 +153,9 @@ def check_raw_queue():
             plate_log["new_directories"] = json.load(open(plate_log_path))["new_directories"]
             json.dump(plate_log, open(plate_log_path, 'w'), indent=4)
         #if file is the last in sequence, run clear_dir_from_watch() to update directory lists
-        if os.path.basename(file)[0:6] == "blank4" and os.path.basename(file)[-5:] == "2.raw":              ######<----Need to fix this with new end of study logic.
-            plate_log = clear_dir_from_watch(plate_log, os.path.dirname(file))
+        if end_of_study:
+            study_dir = os.path.split(os.path.split(file)[0])[0]
+            plate_log = clear_dir_from_watch(plate_log, study_dir)
             json.dump(plate_log, open(plate_log_path, 'w'), indent=4)
 
 #Determines if there is a backlog of QC queue (> 5 files in queue)
