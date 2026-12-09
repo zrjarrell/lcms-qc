@@ -2,8 +2,6 @@
     "instrument_name": "HFQE",
     "watch_directory": "D:/IndiPharm_plates",
     "msconvert_path": "C:/Program Files/ProteoWizard/ProteoWizard 3.0.25345.6feda23/msconvert.exe",
-    "num_replicates": 3,
-    "mzxml_sampling_num": 20,
     "target_matching": {
         "mass_error_ppm": 5,
         "rt_error_seconds": 30

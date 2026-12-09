@@ -1,6 +1,8 @@
-conda activate explorisQC
+conda create -n lcms-qc python=3.13
 
-#setup env with default python (v3.10.16)
+conda activate lcms-qc
+
+#setup env with default python (v3.13.18)
 #installed R v4.4.3
 conda install -c conda-forge r-base=4.4.3
 
@@ -11,12 +13,10 @@ conda install -c conda-forge r-base=4.4.3
     BiocManager::install("xcms")
     
     BiocManager::install("rawrr")
+
+    library("rawrr")
     rawrr::installRawFileReaderDLLs()
     rawrr::installRawrrExe()
 
 
-pip install pandas watchdog reportlab pypdf
-
-pip install nicegui plotly
-
-pip install opentfraw
+pip install pandas watchdog nicegui plotly opentfraw

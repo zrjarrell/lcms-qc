@@ -1,4 +1,4 @@
-from os.path import getctime, dirname, basename
+from os.path import getctime, dirname, basename, split
 from pandas import DataFrame
 
 from utilities import db_labeler, check_file_sequence
@@ -56,7 +56,8 @@ def append_studyQC(cur, studyID, batch_num, qstd_qc):
 
 def get_sample_studyID(cur, sample_path):
     dir_path = dirname(sample_path)
-    cur.execute(f"SELECT id FROM study WHERE path = '{dir_path}'")
+    study_path = split(dir_path)[0]
+    cur.execute(f"SELECT id FROM study WHERE path = '{study_path}'")
     result = cur.fetchall()
     print(result)
     return result[0][0]

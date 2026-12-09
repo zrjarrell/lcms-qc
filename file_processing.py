@@ -83,19 +83,19 @@ def process_positive(path: str, sampleID: str):
     #con.commit()
 
 def determine_type(path: str, ref_std_label: str):
-    raw_file = opentfraw.Rawfile(path)
+    raw_file = opentfraw.RawFile(path)
     sample_name = deepcopy(raw_file.sample_info["id"])
     if ref_std_label in sample_name:
         sample_type = "qstd"
-    if sample_name[0:4].lower() == "nist":
+    elif sample_name[0:4].lower() == "nist":
         sample_type = "nist"
     else:
         sample_type = "experimental"
     return sample_type, sample_name
 
 def find_batch(path: str):
-    dirname = os.path.dirname(path)
-    batch_folder = os.path.split(dirname)[1]
+    dir_name = dirname(path)
+    batch_folder = split(dir_name)[1]
     try:
         batch_num = int(batch_folder.split('batch')[1])
     except (ValueError, TypeError, IndexError):
