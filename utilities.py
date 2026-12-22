@@ -31,16 +31,17 @@ def check_file_sequence(filename):
     except:
         return "error"
 
-def db_labeler(prefix: str, num: int, length: int = 10):
+def db_labeler(prefix: str, num: int, length: int = 8):
     num = str(num)
     return prefix + "0" * (length - len(num)) + num
 
-def get_next_id(cur, table):
+def get_next_id(cur, table, studyID="none"):
     if table == "study":
         label = "study"
+        cur.execute(f"SELECT id FROM {table}")
     elif table == "sampleQC":
         label = "samp"
-    cur.execute(f"SELECT id FROM {table}")
+        cur.execute(f"SELECT id FROM {table} WHERE studyID = '{studyID}'")
     rows = cur.fetchall()
     if len(rows) == 0:
         return 1

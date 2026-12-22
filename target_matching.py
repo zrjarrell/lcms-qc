@@ -4,7 +4,7 @@ import pandas as pd
 from copy import deepcopy
 from time import time
 
-from utilities import check_file_sequence, db_labeler
+from utilities import db_labeler
 
 config = json.load(open("config.json"))
 
@@ -44,7 +44,7 @@ def filter_targets(targets: list):
             remove = targets.pop(i)
     return targets
 
-def match_targets(path: str, target_set: str = "intstd"):
+def match_targets(path: str, mode: str = "hilicpos", target_set: str = "intstd"):
     if target_set == "endogenous":
         key = 'endogenous_targets'
         id_prefix = "endog"
@@ -55,8 +55,7 @@ def match_targets(path: str, target_set: str = "intstd"):
         id_column = "isTargetID"
     rt_error = config["qc_thresholds"]["rt_error_thresh"]
     targets = config[key]
-    key = check_file_sequence(path)
-    targets = targets[key]
+    targets = targets[mode]
     targets = filter_targets(targets)
     masses = []
     times = []

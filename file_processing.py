@@ -16,6 +16,8 @@ from db_amending import append_study, get_sample_studyID, append_sampleQC, appen
 con = sqlite3.connect("./db/qc_results.db", check_same_thread=False)
 cur = con.cursor()
 
+plate_log_path = "./plate_log.json"
+
 def new_study_to_db(path: str, m_number: str, principal_investigator: str):
     next_id_num = get_next_id(cur, 'study')
     studyID = db_labeler("study", next_id_num)
@@ -26,18 +28,18 @@ def process_file(path: str, ref_std_label: str):
     sample_type, sample_name = determine_type(path, ref_std_label)
     print(f"{sample_type}: {sample_name}")
     batch_num = find_batch(path)
-    sampleID, studyID = process_sample(path, batch_num, sample_name, sample_type)
+    sampleID, studyID, mode = process_sample(path, batch_num, sample_name, sample_type)           #here
     if sample_type == "qstd":
-        convert_mzxml(path)
+        convert_mzxml(path, mode)
     if check_end_of_batch(sample_name):
         qstd_qc = process_qstds(dirname(path), studyID)
         append_studyQC(cur, studyID, batch_num, qstd_qc)
         try:
             rmtree(dirname(path) + "/qc")
-        except:
-            pass
+        except Exception as e:
+            print(f"Failed to remove batch QC dir: {e}")
     con.commit()
-    return check_end_of_study(path)
+    return check_end_of_study(sample_name)
 
 def process_qstds(batch_dirname, studyID):
     feature_tables = xcms_extract_qstds(batch_dirname)
@@ -60,22 +62,20 @@ def xcms_extract_qstds(batch_dirname):
     return feature_tables
 
 def process_sample(path: str, batch_num: int, sample_name: str, sample_type: str):
-    intStdMatch_table, scans, tic = match_targets(path)
-    endogMatch_table, _, _ = match_targets(path, "endogenous")
-    print("made it 1")
-    next_id_num = get_next_id(cur, 'sampleQC')
-    print("made it 2")
-    sampleID = db_labeler("samp", next_id_num)
-    print("made it 3")
     studyID = get_sample_studyID(cur, path)
+    print("made it 1")
+    sampleID, replacement, mode = determine_sample_sequence(path, studyID)
+    print("made it 2")
+    intStdMatch_table, scans, tic = match_targets(path, mode=mode)
+    endogMatch_table, _, _ = match_targets(path, mode=mode, target_set="endogenous")
+    print("made it 3")
+    append_sampleQC(cur, sampleID, studyID, batch_num, path, sample_name, sample_type, mode, scans, tic, replacement)
     print("made it 4")
-    append_sampleQC(cur, sampleID, studyID, batch_num, path, sample_name, sample_type, scans, tic)
+    append_matches(cur, sampleID, studyID, batch_num, replacement, intStdMatch_table) #here
+    append_matches(cur, sampleID, studyID, batch_num, replacement, endogMatch_table)
     print("made it 5")
-    append_matches(cur, sampleID, intStdMatch_table)
-    append_matches(cur, sampleID, endogMatch_table)
-    print("made it 6")
     #con.commit()
-    return sampleID, studyID
+    return sampleID, studyID, mode
 
 def process_positive(path: str, sampleID: str):
     match_table, _scans, _tic = match_targets(path, "positives")
@@ -120,3 +120,21 @@ def check_end_of_study(sample_name):
         return True
     else:
         return False
+
+def determine_sample_sequence(path, studyID):
+    file_name = basename(path)
+    #detects if this file was a replacement with a timestamp in name
+    match_repeat = re.search(r'.*_\d{14}.raw', file_name)
+    if match_repeat is not None:
+        #removes timestamp from replacement files that were run
+        simple_file_name = "_".join(file_name.split("_")[:-1]) + ".raw"
+    else:
+        simple_file_name = file_name
+    #pulls sample # from end of file_name
+    sample_num = int(simple_file_name.split("_")[-1].split(".")[0])
+    sampleID = db_labeler("samp", sample_num)
+    mode = check_file_sequence(simple_file_name)
+    cur.execute(f"SELECT id FROM sampleQC WHERE studyID = '{studyID}' AND sampleID = '{sampleID}'")
+    rows = cur.fetchall()
+    replacement = len(rows)
+    return sampleID, replacement, mode

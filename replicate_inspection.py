@@ -75,7 +75,7 @@ def evaluate_qstd_cvs(ft, replicates, min_pres = 0.6):
         feature_cvs.loc[:, rep_set[0]] = reps["cv"]
         feature_cvs["good_samples"] = feature_cvs["good_samples"] + reps["good_sample"]
     cvs = {}
-    for counter in range(1, 3):
+    for counter in range(1, len(feature_cvs.columns)):
         quantiles = feature_cvs.iloc[:, counter].quantile([0, 0.25, 0.5, 0.75, 1])
         quantiles = [float(quantile) for quantile in quantiles]
         cvs[str(counter)] = quantiles

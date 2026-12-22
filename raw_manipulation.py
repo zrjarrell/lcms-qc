@@ -1,5 +1,5 @@
 import os, json, subprocess, time
-from utilities import mkdir_if_not, check_file_sequence
+from utilities import mkdir_if_not
 
 config = json.load(open("config.json"))
 
@@ -17,13 +17,12 @@ def convert_mzxmls(dirpath):
     for file in rawfiles:
         convert_mzxml(file)
 
-def convert_mzxml(filepath):
+def convert_mzxml(filepath, mode):
     file_dir, file_name = os.path.split(filepath)
     mkdir_if_not(file_dir + "/qc")
     mkdir_if_not(file_dir + "/qc/mzxml")
-    method = check_file_sequence(file_name)
-    mkdir_if_not(f"{file_dir}/qc/mzxml/{method}")
-    command = f'{config["msconvert_path"]} {filepath} -o {file_dir}/qc/mzxml/{method} --64 --zlib --mzXML --filter "peakPicking true 1-"'
+    mkdir_if_not(f"{file_dir}/qc/mzxml/{mode}")
+    command = f'{config["msconvert_path"]} {filepath} -o {file_dir}/qc/mzxml/{mode} --64 --zlib --mzXML --filter "peakPicking true 1-"'
     subprocess.run(command)
 
 def get_runtimes(qc):

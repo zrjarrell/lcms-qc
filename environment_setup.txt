@@ -1,10 +1,18 @@
+If needing to specify location for conda env:
+    - Install anaconda in C:/repos/
+    - Instead of lower conda create command, use:
+        - conda create --prefix C:/repos/envs/lcms-qc
+        - conda activate C:/repos/envs/lcms-qc
+        - conda install python=3.13.18 --dry-run         #dry run to test dependency solver
+        - conda install python=3.13.18
+
 conda create -n lcms-qc python=3.13
 
 conda activate lcms-qc
 
 #setup env with default python (v3.13.18)
 #installed R v4.4.3
-conda install -c conda-forge r-base=4.4.3
+conda install -c conda-forge r-base=4.4.3y
 
     #in R 
     if (!require("BiocManager", quietly = TRUE))
@@ -20,3 +28,10 @@ conda install -c conda-forge r-base=4.4.3
 
 
 pip install pandas watchdog nicegui plotly opentfraw
+
+
+
+
+#####Possible issues:
+    - if errors out on xcms extration due to not finding fs.dll dependency, remove R lib 'fs' and reinstall
+    using conda-forge:      conda install conda-forge::r-fs
