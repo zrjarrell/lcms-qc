@@ -10,7 +10,7 @@ from raw_manipulation import convert_mzxml
 from target_matching import match_targets
 from replicate_inspection import check_qstd_replicability
 from build_eics import build_eics_qstd
-from utilities import db_labeler, get_next_id
+from utilities import db_labeler, get_next_id, check_file_sequence
 from db_amending import append_study, get_sample_studyID, append_sampleQC, append_matches, append_studyQC
 
 con = sqlite3.connect("./db/qc_results.db", check_same_thread=False)
@@ -134,7 +134,7 @@ def determine_sample_sequence(path, studyID):
     sample_num = int(simple_file_name.split("_")[-1].split(".")[0])
     sampleID = db_labeler("samp", sample_num)
     mode = check_file_sequence(simple_file_name)
-    cur.execute(f"SELECT id FROM sampleQC WHERE studyID = '{studyID}' AND sampleID = '{sampleID}'")
+    cur.execute(f"SELECT sampleID FROM sampleQC WHERE studyID = '{studyID}' AND sampleID = '{sampleID}'")
     rows = cur.fetchall()
     replacement = len(rows)
     return sampleID, replacement, mode
