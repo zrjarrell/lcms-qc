@@ -48,11 +48,11 @@ def match_targets(path: str, mode: str = "hilicpos", target_set: str = "intstd")
     if target_set == "endogenous":
         key = 'endogenous_targets'
         id_prefix = "endog"
-        id_column = "endogTargetID"
+        id_column = "endogMatches"
     else:
         key = 'internalStd_targets'
         id_prefix = "is"
-        id_column = "isTargetID"
+        id_column = "intStdMatches"
     rt_error = config["qc_thresholds"]["rt_error_thresh"]
     targets = config[key]
     targets = targets[mode]

@@ -92,7 +92,7 @@ def check_new_dir(dir_path):
 #list of raw files that have not been processed already for QC and adds to 'raw_queue'
 def check_raws_on_start():
     plate_log = json.load(open(plate_log_path))
-    plate_log["raw_queue"] = []                    #############<----changed so that raw_queue is reset on start, make sure no bug from this change
+    plate_log["raw_queue"] = []
     for directory in plate_log["new_directories"]:
         sorted_raws = get_sorted_raws(directory)
         plate_log["raw_queue"] += sorted_raws
@@ -110,7 +110,7 @@ def get_sorted_raws(dir):
     #get 'studyID' for the directory. if there are none, full file list is returned as none need removal
     #at moment, this case shouldn't happen, as study paths are added to 'study' table just before
     #this function is called
-    result = cur.execute(f"SELECT id FROM study WHERE path = '{dir}'").fetchall()
+    result = cur.execute(f"SELECT studyID FROM study WHERE path = '{dir}'").fetchall()
     if len(result) == 0:
         return files
     else:
